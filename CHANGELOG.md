@@ -8,6 +8,16 @@ The project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 ### Removed
 ### Fixed
 
+##  [1.17.1]
+
+### Added
+
+### Removed
+
+### Fixed
+
+Removed the Google Fonts `@import` (Source Sans Pro) inherited from the LiteMol stylesheet, so MolArt no longer makes requests to fonts.googleapis.com / fonts.gstatic.com (which exposed visitors' IP addresses to Google without consent, a GDPR concern). The font stack falls back to Helvetica Neue / Helvetica / Arial.
+
 ##  [1.17.0]
 
 ### Added
