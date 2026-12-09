@@ -33,7 +33,15 @@ gulp.task('bs-reload', function () {
 function impute(sourceCss, targetCss){
     console.log('sourceCss', sourceCss)
   fs.readFile(sourceCss, (err, css) => {
-    postcss([url({url:'inline'})])
+    // Drop @import rules that load Google Fonts: they would make every visitor's browser
+    // contact fonts.googleapis.com / fonts.gstatic.com (GDPR). The font stacks fall back
+    // to Helvetica Neue / Helvetica / Arial.
+    const removeGoogleFonts = root => {
+      root.walkAtRules('import', rule => {
+        if (/fonts\.(googleapis|gstatic)\.com/.test(rule.params)) rule.remove();
+      });
+    };
+    postcss([removeGoogleFonts, url({url:'inline'})])
       .process(css, { from: sourceCss, to: targetCss })
       .then(result => {
         fs.writeFile(targetCss, result.css, function(err, result) {
